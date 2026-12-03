@@ -34,49 +34,112 @@ st.set_page_config(page_title="Clinical AI Dashboard", page_icon="🏥", layout=
 BASE_CSS = """
 <style>
 :root{
-    --bg:#04060a; --card:#071429; --card2:#08182b; --muted:#9fb7d0;
-    --neon1:#7c3aed; --neon2:#06b6d4; --neon3:#22c55e; --neon4:#ff6b6b;
+    --bg:#02050c;
+    --panel:#07111f;
+    --panel-2:#0b1628;
+    --text:#f8fbff;
+    --muted:#c8d6ea;
+    --accent:#8b5cf6;
+    --accent-2:#06b6d4;
+    --accent-3:#22c55e;
+    --accent-4:#ff5f7a;
 }
-html,body{background:
-    radial-gradient(circle at top left, rgba(139,92,246,0.24), transparent 35%),
-    radial-gradient(circle at top right, rgba(34,211,238,0.22), transparent 28%),
-    linear-gradient(180deg,#06111f 0%, #0a1730 60%, #060b17 100%);}
-body{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color:#e8f2ff}
-.block-container{padding-top:1rem; padding-bottom:2rem; max-width: 1580px;}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:28px 28px;border-radius:26px;background:linear-gradient(135deg, rgba(139,92,246,0.22), rgba(34,211,238,0.12));box-shadow:0 18px 45px rgba(2,6,23,0.55);margin-bottom:24px;border:1px solid rgba(255,255,255,0.08);backdrop-filter: blur(12px)}
-.brand{display:flex;align-items:center;gap:16px}
-.brand .logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:1.1rem;box-shadow:0 14px 35px rgba(139,92,246,0.35)}
-.brand .title{font-size:1.65rem;font-weight:900;letter-spacing:-0.02em}
-.header-sub{font-size:0.98rem;color:var(--muted);margin-top:4px}
-.hero{background:linear-gradient(135deg, rgba(124,58,237,0.06), rgba(6,182,212,0.04));border:1px solid rgba(124,58,237,0.08);border-radius:30px;padding:26px 28px;box-shadow:0 30px 80px rgba(7,14,30,0.6);margin-bottom:22px;overflow:hidden;position:relative}
-.hero:after{content:"";position:absolute;inset:auto -20px -20px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle, rgba(124,58,237,0.22), transparent 55%);filter:blur(6px);transform:translate(8px,4px)}
-.hero-title{font-size:2.35rem;font-weight:900;letter-spacing:-0.04em;line-height:1.03;margin-bottom:8px;color:var(--neon1);text-shadow:0 6px 28px rgba(124,58,237,0.18)}
-.hero-desc{font-size:1.02rem;color:#bcdff6;max-width:900px;line-height:1.6}
-.hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.pill{padding:0.6rem 1rem;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-size:0.86rem;font-weight:800;color:#e6f6ff}
-.pill.orange{background:linear-gradient(90deg, rgba(255,107,107,0.06), rgba(255,107,107,0.03));border-color:rgba(255,107,107,0.12)}
-.pill.cyan{background:linear-gradient(90deg, rgba(6,182,212,0.06), rgba(6,182,212,0.03));border-color:rgba(6,182,212,0.12)}
-.pill.green{background:linear-gradient(90deg, rgba(34,197,94,0.06), rgba(34,197,94,0.03));border-color:rgba(34,197,94,0.12)}
-.card,.report-box,.visual-panel{background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:24px;box-shadow:0 18px 45px rgba(2,6,23,0.35)}
-.pred-card{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:140px}
-.pred-main{font-size:2rem;font-weight:900;color:#f8fbff;line-height:1.05}
-.pred-sub{font-size:1rem;color:var(--muted);margin-top:8px}
-.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
-.metric-box{background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));border-radius:22px;padding:24px;text-align:center;min-height:138px;border:1px solid rgba(255,255,255,0.10);position:relative;overflow:hidden}
-.metric-box:before{content:"";position:absolute;inset:-2px auto auto -2px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle, rgba(139,92,246,0.30), transparent 70%)}
-.metric-value{font-size:2.3rem;font-weight:900;color:#bff4ff}
-.metric-label{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
-.section-title{font-size:0.82rem;font-weight:800;color:#d6e7ff;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px}
-.report-box{line-height:1.8;color:#dbeeff;min-height:220px}
+html, body {
+    background: #000000;
+    color: var(--text);
+}
+body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stSidebar"], [data-testid="stSidebarContent"], [data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], section[data-testid="stSidebar"] {
+    background: #000000 !important;
+    color: var(--text) !important;
+}
+[data-testid="stAppViewContainer"] { background: #000000 !important; }
+[data-testid="stSidebar"], [data-testid="stSidebarContent"] {
+    background: #000000 !important;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.04);
+}
+.block-container {
+    padding: 1rem 1.2rem 2rem;
+    max-width: 1550px;
+    background: transparent;
+}
+.topbar {
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 26px 30px; border-radius: 30px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+    margin-bottom: 16px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .logo{
+    width: 66px; height: 66px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display:flex; align-items:center; justify-content:center;
+    font-weight: 900; color:white; font-size: 1.12rem;
+    box-shadow: 0 16px 36px rgba(6,182,212,0.25);
+}
+.brand .title{font-size:1.65rem;font-weight:900;letter-spacing:-0.02em;color:#ffffff}
+.header-sub{font-size:0.97rem;color:#dbe9f8;margin-top:4px}
+.hero{
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 32px; padding: 30px 32px;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+    margin-bottom: 16px; overflow:hidden; position:relative;
+}
+.hero:before{
+    content:""; position:absolute; inset:auto -10px -18px auto; width:280px; height:280px;
+    border-radius:50%; background: radial-gradient(circle, rgba(6,182,212,0.22), transparent 62%);
+    filter: blur(8px);
+}
+.hero-title{font-size:2.35rem;font-weight:900;letter-spacing:-0.04em;line-height:1.05;margin-bottom:8px;color:#ffffff;text-shadow:0 0 22px rgba(6,182,212,0.35), 0 0 40px rgba(139,92,246,0.25)}
+.hero-desc{font-size:1.02rem;color:#ecf4ff;max-width:980px;line-height:1.7}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pill{
+    padding:0.62rem 1rem;border-radius:999px;
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);
+    font-size:0.86rem;font-weight:800;color:#ffffff;
+}
+.pill.orange{background:linear-gradient(90deg, rgba(255,95,122,0.16), rgba(255,95,122,0.06));border-color:rgba(255,95,122,0.22)}
+.pill.cyan{background:linear-gradient(90deg, rgba(6,182,212,0.16), rgba(6,182,212,0.06));border-color:rgba(6,182,212,0.24)}
+.pill.green{background:linear-gradient(90deg, rgba(34,197,94,0.16), rgba(34,197,94,0.06));border-color:rgba(34,197,94,0.24)}
+.glass-card, .card, .report-box, .visual-panel {
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+}
+.metric-card{background:linear-gradient(135deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));border-radius:22px;padding:16px 18px;border:1px solid rgba(255,255,255,0.12);position:relative;overflow:hidden;min-height:112px}
+.metric-card:before{content:"";position:absolute;inset:-3px auto auto -3px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle, rgba(139,92,246,0.28), transparent 70%)}
+.metric-value{font-size:1.95rem;font-weight:900;color:#bff4ff;margin-top:6px}
+.metric-label{font-size:0.78rem;color:#d7e7f6;text-transform:uppercase;letter-spacing:0.08em}
+.status-chip{display:inline-flex;align-items:center;gap:6px;padding:0.46rem 0.84rem;border-radius:999px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.11);font-size:0.8rem;font-weight:700;color:#ffffff;margin-right:8px;margin-bottom:8px}
+.section-title{font-size:0.84rem;font-weight:800;color:#ffffff;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px}
+.report-box{line-height:1.8;color:#f2f8ff;min-height:220px}
 .visual-panel{padding:18px}
 img{max-width:100%;height:auto;border-radius:18px}
-.stButton>button{border-radius:16px;padding:0.95rem 1.25rem;font-weight:900;background:linear-gradient(90deg,var(--neon1),var(--neon2));color:white;border:none;box-shadow:0 18px 40px rgba(124,58,237,0.18);transform:translateZ(0);}
-.stButton>button:hover{box-shadow:0 28px 70px rgba(6,182,212,0.22);transform:translateY(-2px)}
+.stButton>button{
+    border-radius:16px;padding:0.95rem 1.25rem;font-weight:900;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#ffffff; border:none;
+    box-shadow:0 18px 42px rgba(6,182,212,0.20); transform:translateZ(0);
+}
+.stButton>button:hover{box-shadow:0 24px 68px rgba(139,92,246,0.24);transform:translateY(-2px)}
 .stDownloadButton>button{border-radius:16px;padding:0.75rem 1rem;font-weight:700}
-div[data-testid="stTabs"] button{font-size:1rem;padding:0.7rem 1rem}
-.stTextInput input,.stTextArea textarea,.stSelectbox div[data-baseweb="select"] > div,.stSlider [role="slider"]{border-radius:14px}
-/* responsive tweaks */
-@media (max-width:640px){.topbar{flex-direction:column;align-items:flex-start}.brand .title{font-size:1.3rem}.pred-card{flex-direction:column;align-items:flex-start}}
+div[data-testid="stTabs"] button{font-size:1rem;padding:0.75rem 1rem}
+section[data-testid="stSidebar"] .stMarkdown h2{font-size:1.24rem;line-height:1.2;margin-bottom:0.25rem;white-space:normal}
+section[data-testid="stSidebar"] .stMarkdown p{font-size:0.95rem;line-height:1.4;color:#f5f8ff !important}
+section[data-testid="stSidebar"] [data-testid="stFileUploader"]{background:#000000 !important;border:1px solid rgba(255,255,255,0.16) !important;border-radius:14px;padding:8px}
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"]{background:#000000 !important;border:1px dashed rgba(255,255,255,0.22) !important;color:#ffffff !important;min-height:92px}
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] button, section[data-testid="stSidebar"] [data-testid="stFileUploader"] [data-testid="baseButtonPrimary"]{background:#000000 !important;color:#ffffff !important;border:1px solid rgba(255,255,255,0.16) !important}
+div[data-testid="stFileUploader"], div[data-testid="stFileUploaderDropzone"]{background:#000000 !important;border:1px solid rgba(255,255,255,0.16) !important;border-radius:14px;color:#ffffff !important}
+div[data-testid="stFileUploader"] button, div[data-testid="stFileUploader"] [data-testid="baseButtonPrimary"]{background:#000000 !important;color:#ffffff !important;border:1px solid rgba(255,255,255,0.16) !important}
+.stTextInput input,.stTextArea textarea,.stSelectbox div[data-baseweb="select"] > div,.stSlider [role="slider"]{border-radius:14px;border:1px solid rgba(255,255,255,0.16);background:#000000;color:#ffffff}
+.stTextInput input::placeholder,.stTextArea textarea::placeholder{color:#8ea1b8}
+.stAlert, .stWarning, .stSuccess, .stInfo, .stException { background: #000000 !important; border-color: rgba(255,255,255,0.12) !important; }
+.stTextInput input:focus,.stTextArea textarea:focus{border-color:#22d3ee;box-shadow:0 0 0 2px rgba(6,182,212,0.22)}
+label, .stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stTextInput label, .stTextArea label, .stSelectbox label, .stSlider label{color:#ffffff !important}
+[data-testid="stMetricValue"], [data-testid="stMetricLabel"]{color:#ffffff !important}
 </style>
 """
 
@@ -93,15 +156,30 @@ def load_pipeline():
 def _plot_shap(tokens: List[dict]):
     labels = [t.get("token", "?") for t in tokens[:15]]
     values = [t.get("shap_score", 0.0) for t in tokens[:15]]
-    colors = ["#16a34a" if v >= 0 else "#ef4444" for v in values]
+    colors = ["#22c55e" if v >= 0 else "#ff5f7a" for v in values]
     fig = go.Figure(go.Bar(x=values[::-1], y=labels[::-1], orientation="h", marker_color=colors[::-1]))
-    fig.update_layout(margin=dict(l=10, r=10, t=8, b=30), height=360, paper_bgcolor="white")
+    fig.update_layout(
+        margin=dict(l=10, r=10, t=8, b=30),
+        height=360,
+        paper_bgcolor="#07111f",
+        plot_bgcolor="#07111f",
+        font=dict(color="#f8fbff"),
+        xaxis=dict(color="#f8fbff", gridcolor="rgba(255,255,255,0.1)"),
+        yaxis=dict(color="#f8fbff", gridcolor="rgba(255,255,255,0.08)"),
+    )
     return fig
 
 
 def _plot_donut(img_pct, text_pct, dominant):
     fig = go.Figure(go.Pie(values=[img_pct, text_pct], labels=["Image", "Text"], hole=0.62, marker_colors=["#22c55e", "#38bdf8"]))
-    fig.update_layout(margin=dict(l=0, r=0, t=6, b=6), height=260, showlegend=False)
+    fig.update_layout(
+        margin=dict(l=0, r=0, t=6, b=6),
+        height=260,
+        showlegend=False,
+        paper_bgcolor="#07111f",
+        plot_bgcolor="#07111f",
+        font=dict(color="#f8fbff"),
+    )
     return fig
 
 
@@ -110,8 +188,16 @@ def _plot_rag(retrieved: List[dict]):
         return None
     names = [r.get("image_id", "?")[:20] for r in retrieved]
     sims = [r.get("similarity", 0.0) for r in retrieved]
-    fig = go.Figure(go.Bar(x=names, y=sims, marker_color="#0ea5a4"))
-    fig.update_layout(margin=dict(l=10, r=10, t=6, b=40), height=300, paper_bgcolor="white")
+    fig = go.Figure(go.Bar(x=names, y=sims, marker_color="#06b6d4"))
+    fig.update_layout(
+        margin=dict(l=10, r=10, t=6, b=40),
+        height=300,
+        paper_bgcolor="#07111f",
+        plot_bgcolor="#07111f",
+        font=dict(color="#f8fbff"),
+        xaxis=dict(color="#f8fbff", gridcolor="rgba(255,255,255,0.08)"),
+        yaxis=dict(color="#f8fbff", gridcolor="rgba(255,255,255,0.08)"),
+    )
     return fig
 
 
@@ -132,7 +218,8 @@ def _make_overlay(img: Image.Image, cam_map: np.ndarray):
 with st.sidebar:
     st.markdown("## 🏥 Clinical AI")
     st.markdown("Single image + single query mode")
-    uploaded = st.file_uploader("Upload medical scan", type=["png", "jpg", "jpeg"])
+    st.markdown("<div style='padding:10px 0 6px 0; color:#ffffff; font-weight:700;'>Upload medical scan</div>", unsafe_allow_html=True)
+    uploaded = st.file_uploader("", type=["png", "jpg", "jpeg"])
     clinical_text = st.text_area(
         "Clinical query / notes",
         value=(
@@ -146,8 +233,12 @@ with st.sidebar:
     run = st.button("Run Analysis", width="stretch")
 
 
-st.header("Clinical AI Dashboard")
-st.write("Streamlined visual interface — Predictions, Explainability, Retrieval, and Report.")
+st.markdown("""
+<div style='display:block; width:100%; padding:10px 12px 12px 2px; margin:0 0 10px 0; border-radius:16px; background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.10);'>
+  <div style='font-size:2.1rem;font-weight:800;color:#ffffff;line-height:1.2;'>Clinical AI Dashboard</div>
+  <div style='font-size:1rem;color:#dceaf8;margin-top:6px;line-height:1.5;'>Streamlined medical AI workspace for predictions, explainability, retrieval, and reporting.</div>
+</div>
+""", unsafe_allow_html=True)
 
 st.markdown(
         """
@@ -156,12 +247,13 @@ st.markdown(
         <div class="logo">AI</div>
         <div>
             <div class="title">Clinical AI Studio</div>
-            <div class="header-sub">A bold oversized interface for multimodal analysis, XAI, retrieval, and clinical reporting</div>
+            <div class="header-sub">A polished multimodal dashboard for image analysis, explainability, retrieval, and report generation</div>
         </div>
     </div>
-    <div style="text-align:right;min-width:180px;">
-        <div style="font-size:0.9rem;color:#dbeeff;margin-bottom:6px;">Mode: <strong style="color:#bff4ff">Visual Studio</strong></div>
-        <div style="font-size:0.78rem;color:#9eb0c7">Large cards · large charts · large panels</div>
+    <div style="text-align:right;min-width:190px;">
+        <div class="status-chip">● Live pipeline</div>
+        <div class="status-chip">● XAI ready</div>
+        <div style="font-size:0.8rem;color:#9eb0c7;margin-top:6px;">Elegant UI · Fast insights · Clear results</div>
     </div>
 </div>
 """,
@@ -171,13 +263,13 @@ st.markdown(
 st.markdown(
         """
 <div class="hero">
-    <div class="hero-title">A bold clinical AI stage for presentations</div>
-    <div class="hero-desc">This version is designed to feel different from a standard dashboard: oversized panels, dramatic gradients, stronger spacing, and a presentation-ready layout for live class demos.</div>
+    <div class="hero-title">A sharper, brighter clinical AI experience</div>
+    <div class="hero-desc">This interface now feels more premium and presentation-ready with layered gradients, softer shadows, clearer hierarchy, and richer visual structure for live demos and stakeholder reviews.</div>
     <div class="hero-pills">
-        <div class="pill cyan">Scan intelligence</div>
+        <div class="pill cyan">Multimodal insights</div>
         <div class="pill green">Explainability engine</div>
-        <div class="pill orange">Retrieval gallery</div>
-        <div class="pill">Clinical report export</div>
+        <div class="pill orange">Case retrieval</div>
+        <div class="pill">Clinical reporting</div>
     </div>
 </div>
 """,
@@ -236,14 +328,22 @@ if run:
     # Top row: prediction card + quick metrics
     c1, c2, c3 = st.columns([2, 1, 1])
     with c1:
-        st.markdown("<div class='card'>", unsafe_allow_html=True)
-        st.markdown(f"<div class='header'><div class='app-title'>Prediction: <span style='color:#0f172a'>{pred_label}</span></div></div>")
-        st.markdown(f"<div class='small muted'>Confidence: <strong>{confidence:.1%}</strong></div>")
+        st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
+        st.markdown(f"<div class='section-title'>Prediction outcome</div>")
+        st.markdown(f"<div style='font-size:2rem;font-weight:900;color:#f8fbff;margin-bottom:8px'>{pred_label}</div>")
+        st.markdown(f"<div style='font-size:1rem;color:#b7ccef'>Confidence: <strong style='color:#bff4ff'>{confidence:.1%}</strong></div>")
         st.markdown("</div>", unsafe_allow_html=True)
     with c2:
+        st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
+        st.markdown("<div class='section-title'>Modality balance</div>")
         st.plotly_chart(_plot_donut(img_pct, text_pct, dominant), width="stretch", key="prediction_donut_top")
+        st.markdown("</div>", unsafe_allow_html=True)
     with c3:
-        st.metric(label="Retrieved (K)", value=len(retrieved), delta=f"Top {faiss_k}")
+        st.markdown("<div class='glass-card'>", unsafe_allow_html=True)
+        st.markdown("<div class='section-title'>Retrieval summary</div>")
+        st.markdown(f"<div class='metric-value'>{len(retrieved)}</div>")
+        st.markdown(f"<div style='color:#9eb0c7'>Top {faiss_k} similar cases</div>")
+        st.markdown("</div>", unsafe_allow_html=True)
 
     tabs = st.tabs(["Scan & Grad-CAM", "Explainability", "Retrieval (RAG)", "Clinical Report"])
 
