@@ -94,7 +94,7 @@ class TextEncoder(nn.Module):
 
     def __init__(
         self,
-        model_name: str = "emilyalsentzer/Bio_ClinicalBERT",
+        model_name: str = "bert-base-uncased",
         dropout_rate: float = 0.1,
         freeze_base: bool = False,
     ):
