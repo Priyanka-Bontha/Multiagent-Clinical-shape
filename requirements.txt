@@ -5,3 +5,6 @@ plotly
 numpy
 torch
 python-dotenv
+torchvision
+pillow
+scikit-learn
