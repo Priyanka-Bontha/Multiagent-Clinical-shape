@@ -8,3 +8,4 @@ python-dotenv
 torchvision
 pillow
 scikit-learn
+transformers
