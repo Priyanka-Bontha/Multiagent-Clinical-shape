@@ -219,7 +219,7 @@ with st.sidebar:
     st.markdown("## 🏥 Clinical AI")
     st.markdown("Single image + single query mode")
     st.markdown("<div style='padding:10px 0 6px 0; color:#ffffff; font-weight:700;'>Upload medical scan</div>", unsafe_allow_html=True)
-    uploaded = st.file_uploader("", type=["png", "jpg", "jpeg"])
+    uploaded = st.file_uploader("Upload medical image", type=["png", "jpg", "jpeg"])
     clinical_text = st.text_area(
         "Clinical query / notes",
         value=(
