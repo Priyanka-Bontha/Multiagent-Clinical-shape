@@ -4,3 +4,4 @@ openpyxl
 plotly
 numpy
 torch
+python-dotenv
